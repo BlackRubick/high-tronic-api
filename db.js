@@ -1,12 +1,21 @@
 const mysql = require('mysql2/promise');
 
+// Use environment variables so credentials aren't hard-coded in the repo.
+const {
+  DB_HOST = 'localhost',
+  DB_USER = 'root',
+  DB_PASSWORD = 'cesar',
+  DB_NAME = 'facturacion',
+  DB_CONNECTION_LIMIT = '10'
+} = process.env;
+
 const pool = mysql.createPool({
-  host: 'localhost',
-  user: 'root',
-  password: 'cesar', 
-  database: 'facturacion',
+  host: DB_HOST,
+  user: DB_USER,
+  password: DB_PASSWORD,
+  database: DB_NAME,
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit: Number(DB_CONNECTION_LIMIT) || 10,
   queueLimit: 0
 });
 
